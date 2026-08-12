@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
+import PhoneInput from "react-phone-input-2";
+import ptBR from "react-phone-input-2/lang/pt.json";
+import "react-phone-input-2/lib/style.css";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import {
   buildCheckoutUrl,
   collectUtm,
-  COUNTRIES,
-  DEFAULT_COUNTRY,
-  formatBrazilianPhone,
   splitBrazilianPhone,
 } from "@/lib/checkout";
 import type { BillingPeriod, PlanId } from "@shared/lead-schema";
@@ -59,18 +59,17 @@ Levando você para o pagamento…</body></html>`;
 export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [countryIso, setCountryIso] = useState(DEFAULT_COUNTRY.iso);
-  const [phone, setPhone] = useState("");
+  // `phone` guarda todos os dígitos, incluindo o DDI (padrão da biblioteca).
+  const [phone, setPhone] = useState("55");
+  const [dialCode, setDialCode] = useState("55");
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
 
-  const country = useMemo(
-    () => COUNTRIES.find((item) => item.iso === countryIso) ?? DEFAULT_COUNTRY,
-    [countryIso],
-  );
-  const isBrazil = country.dial === DEFAULT_COUNTRY.dial;
+  const isBrazil = dialCode === "55";
+  /** Dígitos do número nacional, sem o DDI. */
+  const nationalDigits = phone.replace(/\D/g, "").slice(dialCode.length);
 
   // Cada abertura começa limpa, inclusive depois de um envio.
   useEffect(() => {
@@ -83,15 +82,14 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
 
   function validate(): FieldErrors {
     const found: FieldErrors = {};
-    const digits = phone.replace(/\D/g, "");
 
     if (name.trim().length < 2) found.name = "Informe seu nome completo";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim()))
       found.email = "Informe um e-mail válido";
 
     if (isBrazil) {
-      if (!splitBrazilianPhone(digits)) found.phone = "Informe DDD e número";
-    } else if (digits.length < 6) {
+      if (!splitBrazilianPhone(nationalDigits)) found.phone = "Informe DDD e número";
+    } else if (nationalDigits.length < 6) {
       found.phone = "Informe seu telefone";
     }
 
@@ -114,12 +112,11 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
 
     setSubmitting(true);
 
-    const digits = phone.replace(/\D/g, "");
     const buyer = {
       name: name.trim(),
       email: email.trim().toLowerCase(),
-      countryCode: country.dial,
-      phone: digits,
+      countryCode: dialCode,
+      phone: nationalDigits,
     };
 
     try {
@@ -239,43 +236,29 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
           </Field>
 
           <Field error={errors.phone}>
-            <div className="flex gap-2">
-              <div className="relative shrink-0">
-                <select
-                  value={countryIso}
-                  onChange={(e) => {
-                    setCountryIso(e.target.value);
-                    setPhone("");
-                  }}
-                  aria-label="Código do país"
-                  className="h-[52px] appearance-none rounded-2xl border border-[#E2E5EA] bg-[#FAFBFC] pl-3 pr-7 text-sm text-[#0A2E76] outline-none focus:border-[#0065FF]"
-                  data-testid="select-lead-country"
-                >
-                  {COUNTRIES.map((option) => (
-                    <option key={option.iso} value={option.iso}>
-                      {option.flag} +{option.dial}
-                    </option>
-                  ))}
-                </select>
-                <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-[hsl(215,15%,55%)]">
-                  ▾
-                </span>
-              </div>
-              <input
-                type="tel"
-                inputMode="numeric"
-                autoComplete="tel-national"
-                placeholder="Telefone"
+            <div
+              className={`lead-phone-input ${errors.phone ? "lead-phone-input-error" : ""}`}
+              data-testid="input-lead-phone"
+            >
+              <PhoneInput
+                country="br"
                 value={phone}
-                onChange={(e) =>
-                  setPhone(
-                    isBrazil
-                      ? formatBrazilianPhone(e.target.value)
-                      : e.target.value.replace(/[^\d\s-]/g, "").slice(0, 15),
-                  )
-                }
-                className={`${inputClass(errors.phone)} flex-1`}
-                data-testid="input-lead-phone"
+                onChange={(value, data) => {
+                  setPhone(value);
+                  if (data && "dialCode" in data) setDialCode(data.dialCode);
+                }}
+                localization={ptBR}
+                enableSearch
+                disableSearchIcon
+                searchPlaceholder="Digite para pesquisar"
+                searchNotFound="Nenhum país encontrado"
+                preferredCountries={["br", "pt", "ao", "mz", "us"]}
+                countryCodeEditable={false}
+                masks={{ br: "(..) .....-...." }}
+                inputProps={{
+                  autoComplete: "tel",
+                  "aria-label": "Telefone com código do país",
+                }}
               />
             </div>
           </Field>
