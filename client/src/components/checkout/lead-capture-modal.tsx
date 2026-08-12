@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Loader2 } from "lucide-react";
+import { ArrowUpRight, Loader2 } from "lucide-react";
 import PhoneInput from "react-phone-input-2";
 import ptBR from "react-phone-input-2/lang/pt.json";
 import "react-phone-input-2/lib/style.css";
@@ -187,16 +187,6 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
             nunca mais depender dos outros
           </span>
         </DialogTitle>
-
-        <div className="mt-4 flex items-start gap-2">
-          <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#0050CC]">
-            <Check className="h-3 w-3 text-white" strokeWidth={3} />
-          </span>
-          <p className="text-sm leading-snug text-[hsl(215,15%,30%)]">
-            Cursos, recursos e uma enorme estrutura de suporte, para você nunca
-            mais passar trabalho sozinho(a)
-          </p>
-        </div>
 
         {selection && (
           <span className="mt-3 inline-flex w-fit items-center rounded-lg bg-[#F4F5F7] px-2.5 py-1 text-xs font-bold text-[#0A2E76]">
