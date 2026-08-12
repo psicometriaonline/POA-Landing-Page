@@ -107,7 +107,15 @@ export function buildCheckoutUrl(
 
   const src = originSrc();
   if (src) params.push(["src", src]);
-  params.push(["sck", `popup-${plan}-${billing}`]);
+
+  // Repassa os UTMs da sessão para o checkout: é assim que a origem da venda
+  // chega à Hotmart, mesmo que o visitante tenha navegado por outras páginas.
+  const utm = collectUtm();
+  if (utm) {
+    for (const [key, value] of Object.entries(utm)) {
+      params.push([key, value]);
+    }
+  }
 
   // encodeURIComponent em vez de URLSearchParams: este último codifica espaço
   // como "+", e o checkout precisa receber "%20" para não exibir o sinal.
@@ -122,7 +130,10 @@ export function buildCheckoutUrl(
 function originSrc(): string | null {
   if (typeof window === "undefined") return null;
   const current = new URLSearchParams(window.location.search);
-  return current.get("src") ?? current.get("utm_source");
+  const fromUrl = current.get("src");
+  if (fromUrl) return fromUrl;
+  const stored = readStoredTracking();
+  return stored?.src ?? collectUtm()?.utm_source ?? null;
 }
 
 const UTM_KEYS = [
@@ -133,9 +144,24 @@ const UTM_KEYS = [
   "utm_term",
 ] as const;
 
-/** Coleta os parâmetros UTM da URL atual para enviar junto do lead. */
-export function collectUtm(): Record<string, string> | undefined {
-  if (typeof window === "undefined") return undefined;
+const TRACKING_STORAGE_KEY = "poa_tracking";
+
+interface StoredTracking {
+  utm?: Record<string, string>;
+  src?: string;
+}
+
+function readStoredTracking(): StoredTracking | null {
+  try {
+    const raw = sessionStorage.getItem(TRACKING_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as StoredTracking) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Lê os UTMs presentes na URL atual, sem consultar o armazenamento. */
+function utmFromUrl(): Record<string, string> | undefined {
   const current = new URLSearchParams(window.location.search);
   const utm: Record<string, string> = {};
   for (const key of UTM_KEYS) {
@@ -143,4 +169,39 @@ export function collectUtm(): Record<string, string> | undefined {
     if (value) utm[key] = value.slice(0, 200);
   }
   return Object.keys(utm).length > 0 ? utm : undefined;
+}
+
+/**
+ * Captura os UTMs (e o `src`) da URL de entrada e guarda na sessão do
+ * navegador. Deve ser chamada uma vez no carregamento do app: a partir daí a
+ * origem do tráfego sobrevive à navegação interna, que remove os parâmetros
+ * da URL. Uma nova visita com UTMs diferentes sobrescreve os anteriores.
+ */
+export function captureTracking(): void {
+  if (typeof window === "undefined") return;
+
+  const utm = utmFromUrl();
+  const src = new URLSearchParams(window.location.search).get("src");
+  if (!utm && !src) return;
+
+  const previous = readStoredTracking() ?? {};
+  const next: StoredTracking = {
+    utm: utm ?? previous.utm,
+    src: src ?? previous.src,
+  };
+
+  try {
+    sessionStorage.setItem(TRACKING_STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Sem sessionStorage (modo privado antigo etc.): segue só com a URL.
+  }
+}
+
+/**
+ * UTMs da visita: usa os da URL atual se existirem; senão, os capturados na
+ * entrada da sessão. Assim a origem não se perde na navegação interna.
+ */
+export function collectUtm(): Record<string, string> | undefined {
+  if (typeof window === "undefined") return undefined;
+  return utmFromUrl() ?? readStoredTracking()?.utm ?? undefined;
 }

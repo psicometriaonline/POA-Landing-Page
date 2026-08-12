@@ -9,7 +9,12 @@ import { Footer } from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { SocialProofToast } from "@/components/ui/social-proof-toast";
 import { CheckoutProvider } from "@/components/checkout/checkout-provider";
+import { captureTracking } from "@/lib/checkout";
 import Home from "@/pages/home";
+
+// Guarda os UTMs (e o src) da URL de entrada antes de qualquer navegação,
+// para a origem do tráfego não se perder até o checkout.
+captureTracking();
 
 const Sobre = lazy(() => import("@/pages/sobre"));
 const Planos = lazy(() => import("@/pages/planos"));
