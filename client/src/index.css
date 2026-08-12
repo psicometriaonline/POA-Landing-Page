@@ -388,3 +388,19 @@
 .lead-phone-input .react-tel-input .country-list .country.highlight {
   background: #f4f5f7;
 }
+
+/* Versão compacta do campo de telefone no mobile */
+@media (max-width: 639px) {
+  .lead-phone-input .react-tel-input .form-control {
+    height: 44px;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+  }
+  .lead-phone-input .react-tel-input .flag-dropdown,
+  .lead-phone-input .react-tel-input .selected-flag {
+    border-radius: 0.75rem 0 0 0.75rem;
+  }
+  .lead-phone-input .react-tel-input .country-list {
+    width: 260px;
+  }
+}

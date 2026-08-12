@@ -158,17 +158,17 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
   return (
     <Dialog open={selection !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
-        className="max-w-[480px] w-[calc(100%-2rem)] max-h-[92vh] overflow-y-auto rounded-3xl border-[#E2E5EA] bg-white p-6 sm:p-8 gap-0"
+        className="max-w-[480px] w-[calc(100%-2rem)] max-h-[96vh] overflow-y-auto rounded-2xl sm:rounded-3xl border-[#E2E5EA] bg-white p-4 sm:p-8 gap-0"
         data-testid="modal-lead-capture"
       >
         <img
           src={logoPath}
           alt="Psicometria Online Academy"
-          className="h-7 w-auto"
+          className="hidden sm:block h-7 w-auto"
           loading="eager"
         />
 
-        <div className="mt-5 flex items-center gap-3">
+        <div className="mt-1 sm:mt-5 flex items-center gap-3">
           <span className="shrink-0 rounded-full border border-[#0065FF]/25 bg-[#0065FF]/8 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#0065FF]">
             O último passo
           </span>
@@ -181,7 +181,7 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
           <span className="text-xs font-bold text-[#0065FF]">70%</span>
         </div>
 
-        <DialogTitle className="mt-4 font-heading text-[22px] leading-tight font-bold text-[#0A2E76] sm:text-2xl">
+        <DialogTitle className="mt-3 sm:mt-4 font-heading text-lg leading-tight font-bold text-[#0A2E76] sm:text-2xl">
           Você vai aprender análise de dados e{" "}
           <span className="bg-[#0065FF] px-1.5 py-0.5 text-white box-decoration-clone">
             nunca mais depender dos outros
@@ -189,17 +189,17 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
         </DialogTitle>
 
         {selection && (
-          <span className="mt-3 inline-flex w-fit items-center rounded-lg bg-[#F4F5F7] px-2.5 py-1 text-xs font-bold text-[#0A2E76]">
+          <span className="mt-2 sm:mt-3 inline-flex w-fit items-center rounded-lg bg-[#F4F5F7] px-2.5 py-1 text-[11px] sm:text-xs font-bold text-[#0A2E76]">
             Plano {PLAN_NAMES[selection.plan]} ·{" "}
             {selection.billing === "anual" ? "Anual" : "Mensal"}
           </span>
         )}
 
-        <p className="mt-3 text-sm text-[hsl(215,15%,55%)]">
+        <p className="mt-2 sm:mt-3 text-[13px] sm:text-sm text-[hsl(215,15%,55%)]">
           Preencha os dados abaixo em menos de 10 segundos.
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3" noValidate>
+        <form onSubmit={handleSubmit} className="mt-3 sm:mt-4 flex flex-col gap-2.5 sm:gap-3" noValidate>
           <Field error={errors.name}>
             <input
               ref={nameRef}
@@ -267,13 +267,13 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
           <button
             type="submit"
             disabled={submitting}
-            className="mt-1 flex h-[58px] w-full items-center justify-between gap-2 rounded-full bg-[#0065FF] pl-6 pr-2 font-heading font-bold text-white transition-colors hover:bg-[#0050CC] disabled:cursor-not-allowed disabled:opacity-70"
+            className="mt-1 flex h-[50px] sm:h-[58px] w-full items-center justify-between gap-2 rounded-full bg-[#0065FF] pl-5 sm:pl-6 pr-2 font-heading font-bold text-white transition-colors hover:bg-[#0050CC] disabled:cursor-not-allowed disabled:opacity-70"
             data-testid="button-lead-submit"
           >
-            <span className="text-left text-[15px] leading-tight">
+            <span className="text-left text-[14px] sm:text-[15px] leading-tight">
               Quero aprender a analisar os meus dados
             </span>
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0A2E76]">
+            <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-[#0A2E76]">
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
@@ -283,11 +283,11 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
           </button>
         </form>
 
-        <p className="mt-3 text-center text-xs text-[hsl(215,15%,55%)]">
+        <p className="mt-2 sm:mt-3 text-center text-[11px] sm:text-xs text-[hsl(215,15%,55%)]">
           Você não precisa de nenhum conhecimento prévio
         </p>
 
-        <div className="mt-4 flex items-center justify-center gap-3 border-t border-[#F4F5F7] pt-4">
+        <div className="mt-2.5 sm:mt-4 flex items-center justify-center gap-3 border-t border-[#F4F5F7] pt-2.5 sm:pt-4">
           <div className="flex -space-x-2">
             {avatars.map((avatar) => (
               <img
@@ -295,16 +295,16 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
                 src={avatar.src}
                 alt=""
                 loading="lazy"
-                className="h-8 w-8 rounded-full border-2 border-white object-cover"
+                className="h-7 w-7 sm:h-8 sm:w-8 rounded-full border-2 border-white object-cover"
               />
             ))}
           </div>
-          <span className="text-sm font-semibold text-[#0A2E76]">
+          <span className="text-xs sm:text-sm font-semibold text-[#0A2E76]">
             +10 mil alunos saíram do zero
           </span>
         </div>
 
-        <p className="mt-3 text-center text-[11px] leading-snug text-[hsl(215,15%,60%)]">
+        <p className="mt-2 sm:mt-3 text-center text-[10px] sm:text-[11px] leading-snug text-[hsl(215,15%,60%)]">
           Ao continuar, você concorda com a nossa{" "}
           <a
             href="/legal/privacidade"
@@ -323,7 +323,7 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
 
 function inputClass(error?: string): string {
   return [
-    "h-[52px] w-full rounded-2xl border bg-[#FAFBFC] px-4 text-[15px] text-[#0A2E76]",
+    "h-11 sm:h-[52px] w-full rounded-xl sm:rounded-2xl border bg-[#FAFBFC] px-4 text-sm sm:text-[15px] text-[#0A2E76]",
     "placeholder:text-[hsl(215,15%,60%)] outline-none transition-colors",
     error ? "border-[#F34266]" : "border-[#E2E5EA] focus:border-[#0065FF]",
   ].join(" ");
