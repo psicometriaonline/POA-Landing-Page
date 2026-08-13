@@ -176,15 +176,15 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
             className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#E2E5EA]"
             role="presentation"
           >
-            <div className="h-full w-[70%] rounded-full bg-[#0065FF]" />
+            <div className="h-full w-[95%] rounded-full bg-[#0065FF]" />
           </div>
-          <span className="text-xs font-bold text-[#0065FF]">70%</span>
+          <span className="text-xs font-bold text-[#0065FF]">95%</span>
         </div>
 
-        <DialogTitle className="mt-3 sm:mt-4 font-heading text-lg leading-tight font-bold text-[#0A2E76] sm:text-2xl">
+        <DialogTitle className="mt-3 sm:mt-4 font-heading text-[17px] leading-tight font-bold text-[#0A2E76] sm:text-[22px]">
           Você vai aprender análise de dados e{" "}
           <span className="bg-[#0065FF] px-1.5 py-0.5 text-white box-decoration-clone">
-            nunca mais depender dos outros
+            nunca mais vai depender dos outros
           </span>
         </DialogTitle>
 
