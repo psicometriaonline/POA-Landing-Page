@@ -273,7 +273,7 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
             <span className="text-left text-[14px] sm:text-[15px] leading-tight">
               Quero aprender a analisar os meus dados
             </span>
-            <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-[#0A2E76]">
+            <span className="animate-cta-grow flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-[#0A2E76]">
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (

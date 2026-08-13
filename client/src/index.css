@@ -404,3 +404,12 @@
     width: 260px;
   }
 }
+
+/* Crescimento sutil da seta do CTA do pop-up de captura */
+@keyframes ctaGrow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+.animate-cta-grow {
+  animation: ctaGrow 1.8s ease-in-out infinite;
+}
