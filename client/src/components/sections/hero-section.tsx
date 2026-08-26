@@ -9,7 +9,8 @@ export function HeroSection() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    let interval: number | undefined;
+    const updateUsers = () => {
       setOnlineUsers((prev) => {
         const change = Math.floor(Math.random() * 17) - 8;
         const next = prev + change;
@@ -17,8 +18,19 @@ export function HeroSection() {
         if (next > 985) return 985 - Math.abs(change);
         return next;
       });
-    }, 3000);
-    return () => clearInterval(interval);
+    };
+    const handleVisibility = () => {
+      if (interval) window.clearInterval(interval);
+      interval = document.hidden
+        ? undefined
+        : window.setInterval(updateUsers, 3000);
+    };
+    handleVisibility();
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      if (interval) window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
   }, []);
 
   return (
@@ -93,7 +105,9 @@ export function HeroSection() {
         <img
           src={heroImg}
           alt="Plataforma Psicometria Online Academy no celular com cursos de análise de dados"
-          fetchPriority="high"
+          {...({ fetchpriority: "high" } as Record<string, string>)}
+          width={1568}
+          height={2688}
           className="absolute bottom-0 left-1/2 -translate-x-1/2 h-full w-auto object-contain object-bottom"
         />
       </div>

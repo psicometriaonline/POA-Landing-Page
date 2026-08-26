@@ -3,6 +3,7 @@ import { ArrowUpRight, Loader2 } from "lucide-react";
 import PhoneInput from "react-phone-input-2";
 import ptBR from "react-phone-input-2/lang/pt.json";
 import "react-phone-input-2/lib/style.css";
+import "./lead-capture-modal.css";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import {
   buildCheckoutUrl,

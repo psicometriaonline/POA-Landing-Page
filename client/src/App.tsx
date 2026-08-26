@@ -1,13 +1,7 @@
-import { useEffect, lazy, Suspense } from "react";
+import { useEffect, lazy, Suspense, useState } from "react";
 import { Switch, Route, useLocation } from "wouter";
-import { queryClient } from "./lib/queryClient";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { WhatsAppButton } from "@/components/ui/whatsapp-button";
-import { SocialProofToast } from "@/components/ui/social-proof-toast";
 import { CheckoutProvider } from "@/components/checkout/checkout-provider";
 import { captureTracking } from "@/lib/checkout";
 import Home from "@/pages/home";
@@ -21,6 +15,16 @@ const Planos = lazy(() => import("@/pages/planos"));
 const Termos = lazy(() => import("@/pages/termos"));
 const Privacidade = lazy(() => import("@/pages/privacidade"));
 const NotFound = lazy(() => import("@/pages/not-found"));
+const WhatsAppButton = lazy(() =>
+  import("@/components/ui/whatsapp-button").then((module) => ({
+    default: module.WhatsAppButton,
+  })),
+);
+const SocialProofToast = lazy(() =>
+  import("@/components/ui/social-proof-toast").then((module) => ({
+    default: module.SocialProofToast,
+  })),
+);
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -47,21 +51,46 @@ function Router() {
   );
 }
 
+function DeferredExtras() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let idleId: number | undefined;
+    const show = () => setReady(true);
+
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(show, { timeout: 2500 });
+    } else {
+      timer = globalThis.setTimeout(show, 1500);
+    }
+
+    return () => {
+      if (timer) globalThis.clearTimeout(timer);
+      if (idleId && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+    };
+  }, []);
+
+  if (!ready) return null;
+  return (
+    <Suspense fallback={null}>
+      <WhatsAppButton />
+      <SocialProofToast />
+    </Suspense>
+  );
+}
+
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <CheckoutProvider>
-          <ScrollToTop />
-          <Header />
-          <Router />
-          <Footer />
-          <WhatsAppButton />
-          <SocialProofToast />
-          <Toaster />
-        </CheckoutProvider>
-      </TooltipProvider>
-    </QueryClientProvider>
+    <CheckoutProvider>
+      <ScrollToTop />
+      <Header />
+      <Router />
+      <Footer />
+      <DeferredExtras />
+    </CheckoutProvider>
   );
 }
 

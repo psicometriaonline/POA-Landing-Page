@@ -1,9 +1,19 @@
-import { createContext, useCallback, useContext, useState } from "react";
-import type { BillingPeriod, PlanId } from "@shared/lead-schema";
 import {
-  type CheckoutSelection,
-  LeadCaptureModal,
-} from "./lead-capture-modal";
+  createContext,
+  lazy,
+  Suspense,
+  useCallback,
+  useContext,
+  useState,
+} from "react";
+import type { BillingPeriod, PlanId } from "@shared/lead-schema";
+import type { CheckoutSelection } from "./lead-capture-modal";
+
+const LeadCaptureModal = lazy(() =>
+  import("./lead-capture-modal").then((module) => ({
+    default: module.LeadCaptureModal,
+  })),
+);
 
 interface CheckoutContextValue {
   /** Abre o pop-up de cadastro para o plano e a periodicidade escolhidos. */
@@ -28,7 +38,11 @@ export function CheckoutProvider({ children }: { children: React.ReactNode }) {
   return (
     <CheckoutContext.Provider value={{ openCheckout }}>
       {children}
-      <LeadCaptureModal selection={selection} onClose={close} />
+        {selection && (
+          <Suspense fallback={null}>
+            <LeadCaptureModal selection={selection} onClose={close} />
+          </Suspense>
+        )}
     </CheckoutContext.Provider>
   );
 }
