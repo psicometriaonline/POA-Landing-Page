@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useLayoutEffect, useCallback } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
@@ -13,10 +13,10 @@ const navItems = [
   { label: "Sobre Nós", href: "/sobre" },
 ];
 
-function scrollToHash(hash: string) {
+function scrollToHash(hash: string, behavior: ScrollBehavior = "smooth") {
   const el = document.getElementById(hash);
   if (el) {
-    el.scrollIntoView({ behavior: "smooth" });
+    el.scrollIntoView({ behavior });
   }
 }
 
@@ -28,10 +28,10 @@ export function Header() {
     setIsMobileMenuOpen(false);
   }, [location]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const hash = window.location.hash.slice(1);
     if (hash) {
-      setTimeout(() => scrollToHash(hash), 100);
+      scrollToHash(hash, "auto");
     }
   }, [location]);
 
@@ -63,6 +63,8 @@ export function Header() {
               <img
                 src={logoPath}
                 alt="Psicometria Online Academy"
+                width={800}
+                height={190}
                 className="h-9 md:h-10 w-auto object-contain"
               />
             </div>

@@ -2,6 +2,7 @@ import {
   lazy,
   Suspense,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
@@ -16,6 +17,21 @@ const SupportSection = lazy(() => import("@/components/sections/support-section"
 const CertificateSection = lazy(() => import("@/components/sections/certificate-section"));
 const CtaSection = lazy(() => import("@/components/sections/cta-section"));
 const FaqSection = lazy(() => import("@/components/sections/faq-section"));
+
+function DeferredContent({
+  children,
+  targetId,
+}: {
+  children: ReactNode;
+  targetId?: string;
+}) {
+  useLayoutEffect(() => {
+    if (!targetId || window.location.hash !== `#${targetId}`) return;
+    document.getElementById(targetId)?.scrollIntoView({ behavior: "auto" });
+  }, [targetId]);
+
+  return <>{children}</>;
+}
 
 function DeferredSection({
   children,
@@ -38,13 +54,14 @@ function DeferredSection({
       return;
     }
 
+    const mobile = window.matchMedia("(max-width: 767px)").matches;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         setVisible(true);
         observer.disconnect();
       },
-      { rootMargin: "600px 0px" },
+      { rootMargin: mobile ? "200px 0px" : "600px 0px" },
     );
     observer.observe(marker);
     return () => observer.disconnect();
@@ -53,12 +70,12 @@ function DeferredSection({
   return (
     <div
       ref={markerRef}
-      id={visible ? undefined : targetId}
+      id={targetId}
       style={visible ? undefined : { minHeight }}
     >
       {visible ? (
         <Suspense fallback={<div style={{ minHeight }} aria-hidden="true" />}>
-          {children}
+          <DeferredContent targetId={targetId}>{children}</DeferredContent>
         </Suspense>
       ) : null}
     </div>

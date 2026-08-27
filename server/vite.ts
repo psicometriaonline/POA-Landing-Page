@@ -1,4 +1,4 @@
-import { type Express } from "express";
+import express, { type Express } from "express";
 import { createServer as createViteServer, createLogger } from "vite";
 import { type Server } from "http";
 import viteConfig from "../vite.config";
@@ -29,6 +29,12 @@ export async function setupVite(server: Server, app: Express) {
     appType: "custom",
   });
 
+  app.use(
+    "/fonts-v1",
+    express.static(
+      path.resolve(import.meta.dirname, "..", "client", "public", "fonts"),
+    ),
+  );
   app.use(vite.middlewares);
 
   app.use("/{*path}", async (req, res, next) => {

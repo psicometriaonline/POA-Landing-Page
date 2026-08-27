@@ -40,6 +40,8 @@ export function Footer() {
               <img
                 src={logoPath}
                 alt="Psicometria Online Academy"
+                width={800}
+                height={190}
                 className="h-8 w-auto object-contain brightness-0 invert"
               />
             </div>

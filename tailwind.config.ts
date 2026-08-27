@@ -2,7 +2,13 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
-  content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
+  content: [
+    "./client/index.html",
+    "./client/src/*.{js,jsx,ts,tsx}",
+    "./client/src/{hooks,lib,pages}/**/*.{js,jsx,ts,tsx}",
+    "./client/src/components/{checkout,layout,sections}/**/*.{js,jsx,ts,tsx}",
+    "./client/src/components/ui/{badge,button,card,dialog,input,label,plans-link,separator,sheet,skeleton,social-proof-toast,toast,toggle,tooltip,whatsapp-button}.tsx",
+  ],
   theme: {
     extend: {
       borderRadius: {

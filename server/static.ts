@@ -18,6 +18,15 @@ export function serveStatic(app: Express) {
     })
   );
 
+  // Versioned URL namespace: bump to /fonts-v2 if these files ever change.
+  app.use(
+    "/fonts-v1",
+    express.static(path.join(distPath, "fonts"), {
+      maxAge: "1y",
+      immutable: true,
+    })
+  );
+
   app.use(
     express.static(distPath, {
       maxAge: "1h",

@@ -1,0 +1,1 @@
+- [Hero sem animação](hero-static.md) — o conteúdo acima da dobra deve permanecer fixo e imediatamente visível; não reintroduzir efeitos de entrada.
