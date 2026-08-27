@@ -124,11 +124,30 @@ cache imutável de um ano e são entregues com Brotli pelo proxy. Cinco amostras
 via HTTP tiveram TTFB entre 43 ms e 134 ms; o TTFB de campo de 1,2 s inclui
 condições reais de rede, dispositivo, localização e inicialização da aplicação.
 
-O GTM e o Umami permanecem assíncronos desde o HTML inicial para não perder
-pageviews curtos. A otimização adicional de terceiros deve ser feita no
-container GTM: manter pageview/analytics essenciais imediatos, eliminar tags
-duplicadas ou obsoletas, restringir triggers amplos e retirar Custom HTML,
-listeners ou pixels que não precisam executar em todas as páginas.
+Até a segunda rodada, GTM e Umami permaneciam assíncronos desde o HTML inicial.
+A medição então indicou que o próximo ganho deveria vir da remoção de tags
+duplicadas ou obsoletas, triggers amplos e Custom HTML do caminho crítico.
+
+## Terceira rodada de otimização: carregamento das tags de marketing
+
+O container GTM de 508 KiB foi retirado desta landing page. A inspeção do
+container encontrou Universal Analytics legado, múltiplos triggers de campanhas
+antigas, templates do Meta e um Custom HTML que repetia o repasse de parâmetros
+para a Hotmart — algo que a própria aplicação já faz de forma controlada.
+
+O Umami, com impacto medido de apenas 5 KiB e 2 ms de thread principal, continua
+registrando o pageview imediatamente. GA4, Google Ads e Meta passaram a ser
+inicializados diretamente, sem o container, e seus scripts são baixados:
+
+- na primeira interação por ponteiro, toque ou teclado; ou
+- em período ocioso após o evento `load`, com limite máximo de 3,5 segundos.
+
+As filas de GA4/Ads e Meta existem desde a entrada. A primeira interação que abre
+o formulário antecipa o download, antes de o visitante preencher os dados.
+`checkout_started` e `lead_captured` também são enviados explicitamente ao
+Umami, como `begin_checkout`/`generate_lead` ao Google e como
+`InitiateCheckout`/`Lead` ao Meta. UTMs e `src` continuam independentes das tags,
+armazenados na sessão e enviados diretamente à API de leads e à Hotmart.
 
 Pré-renderização foi avaliada, mas não adotada nesta rodada. A aplicação atual
 é client-side e uma adoção correta exigiria hidratação determinística de rotas,
@@ -147,8 +166,9 @@ separado das tags de terceiros — continuar dominando o LCP.
 - Atualizações periódicas são pausadas quando a aba fica oculta
 - `prefers-reduced-motion` é respeitado
 - PNGs legados sem referência deixaram de ser publicados
-- GTM e Umami continuam assíncronos e registrando visitas desde a entrada
-- UTMs, evento `lead_captured` e preenchimento do checkout foram preservados
+- Umami continua registrando pageviews desde a entrada; o container GTM foi removido
+- GA4, Google Ads e Meta são carregados por interação ou ociosidade
+- UTMs, eventos de lead/checkout e preenchimento do checkout foram preservados
 - A nova aba da Hotmart continua sendo aberta antes de qualquer operação assíncrona
 
 ## Validação
@@ -156,16 +176,21 @@ separado das tags de terceiros — continuar dominando o LCP.
 - `npm run check`: aprovado
 - `npm run build`: aprovado
 - Revisão visual da home e da página de planos: aprovada
-- Revisão técnica final: aprovada sem bloqueios
-- Build publicado confirmado no domínio oficial: o bundle principal possui o
-  mesmo hash e tamanho do build local otimizado
-- Pageview confirmado no relatório: GTM, Meta PageView, Google Analytics e
-  envio do Umami foram observados no carregamento real
+- Revisão técnica da terceira rodada confirmou a retirada do container e a
+  preservação de pageview, UTMs e eventos diretos
+- Na publicação da segunda rodada, o bundle principal foi confirmado no domínio
+  oficial com o mesmo hash e tamanho do build local otimizado
+- No relatório da segunda rodada, GTM, Meta PageView, Google Analytics e Umami
+  foram observados no carregamento real; a terceira rodada substitui o GTM
 - UTMs e `src` confirmados no bundle publicado e preservados em
   `sessionStorage` até a montagem da URL da Hotmart
-- Endpoint de lead, evento `lead_captured` e checkout Hotmart confirmados no
-  chunk publicado do modal; a validação do endpoint usa o honeypot para não
-  criar um contato falso no CRM
+- Endpoint de lead e checkout Hotmart continuam inalterados; o chunk local do
+  modal contém os eventos diretos `checkout_started` e `lead_captured`
+
+A medição PageSpeed da terceira rodada só pode ser executada depois que esta
+ramificação de tarefa for concluída, integrada ao projeto principal e publicada.
+O botão Republish usa corretamente o projeto principal, que não recebe o código
+de uma tarefa isolada antes do merge.
 
 Os dados de campo do Chrome levam tempo para refletir a nova versão. Uma nova
 leitura após o fechamento da janela móvel deve verificar se o LCP real melhora

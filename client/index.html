@@ -1,13 +1,62 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
-    <!-- Google Tag Manager: assíncrono, preservando pageviews de visitas curtas. -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-P4VQNL6');</script>
+    <!-- Pageview essencial e leve; não depende das tags pesadas de marketing. -->
     <script async src="https://cloud.umami.is/script.js" data-website-id="dc30346d-5d77-429f-8c8c-126efd5f6713"></script>
+    <!--
+      GA4, Google Ads e Meta são inicializados em fila desde a entrada, mas seus
+      scripts só são baixados após o conteúdo principal ou na primeira
+      interação. Isso substitui o container GTM, seus triggers globais, o
+      Universal Analytics legado e o Custom HTML que duplicava UTMs da Hotmart.
+    -->
+    <script>
+      (function(w,d){
+        w.dataLayer=w.dataLayer||[];
+        w.gtag=w.gtag||function(){w.dataLayer.push(arguments)};
+        w.gtag('js',new Date());
+        w.gtag('config','G-VCZ3HMKF1W');
+        w.gtag('config','AW-683850146');
+
+        if(!w.fbq){
+          var fbq=w.fbq=function(){
+            fbq.callMethod?fbq.callMethod.apply(fbq,arguments):fbq.queue.push(arguments);
+          };
+          fbq.push=fbq;
+          fbq.loaded=true;
+          fbq.version='2.0';
+          fbq.queue=[];
+          w._fbq=fbq;
+        }
+        w.fbq('init','2663379490619235');
+        w.fbq('track','PageView');
+
+        var loaded=false;
+        var events=['pointerdown','keydown','touchstart'];
+        function load(){
+          if(loaded)return;
+          loaded=true;
+          events.forEach(function(event){w.removeEventListener(event,load)});
+          var google=d.createElement('script');
+          google.async=true;
+          google.src='https://www.googletagmanager.com/gtag/js?id=G-VCZ3HMKF1W';
+          d.head.appendChild(google);
+          var meta=d.createElement('script');
+          meta.async=true;
+          meta.src='https://connect.facebook.net/en_US/fbevents.js';
+          d.head.appendChild(meta);
+        }
+        events.forEach(function(event){
+          w.addEventListener(event,load,{once:true,passive:true});
+        });
+        w.addEventListener('load',function(){
+          if('requestIdleCallback' in w){
+            w.requestIdleCallback(load,{timeout:3500});
+          }else{
+            w.setTimeout(load,3500);
+          }
+        },{once:true});
+      })(window,document);
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <link rel="icon" type="image/webp" href="/favicon.webp" />
@@ -140,10 +189,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </style>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P4VQNL6"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

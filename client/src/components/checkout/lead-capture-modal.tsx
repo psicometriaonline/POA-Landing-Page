@@ -18,7 +18,12 @@ import avatarFrancine from "@assets/optimized/Francine-Alves_1771207282487.webp"
 
 declare global {
   interface Window {
-    dataLayer?: Array<Record<string, unknown>>;
+    dataLayer?: unknown[];
+    fbq?: (...args: unknown[]) => void;
+    gtag?: (...args: unknown[]) => void;
+    umami?: {
+      track: (event: string, data?: Record<string, string>) => void;
+    };
   }
 }
 
@@ -120,6 +125,8 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
       phone: nationalDigits,
     };
 
+    trackMarketingEvent("checkout_started", selection);
+
     try {
       // Orçamento de tempo no cliente: se a rede travar, o checkout não espera.
       await fetch("/api/leads", {
@@ -139,11 +146,7 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
       // Uma falha de rede não pode custar a venda: segue para o checkout.
     }
 
-    window.dataLayer?.push({
-      event: "lead_captured",
-      plan: selection.plan,
-      billing: selection.billing,
-    });
+    trackMarketingEvent("lead_captured", selection);
 
     const url = buildCheckoutUrl(selection.plan, selection.billing, buyer);
     if (tab && !tab.closed) {
@@ -320,6 +323,28 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
       </DialogContent>
     </Dialog>
   );
+}
+
+function trackMarketingEvent(
+  event: "checkout_started" | "lead_captured",
+  selection: CheckoutSelection,
+): void {
+  const data = {
+    plan: selection.plan,
+    billing: selection.billing,
+  };
+
+  // Mantém os nomes históricos para qualquer consumidor do dataLayer.
+  window.dataLayer?.push({ event, ...data });
+  window.umami?.track(event, data);
+
+  if (event === "checkout_started") {
+    window.gtag?.("event", "begin_checkout", data);
+    window.fbq?.("track", "InitiateCheckout", data);
+  } else {
+    window.gtag?.("event", "generate_lead", data);
+    window.fbq?.("track", "Lead", data);
+  }
 }
 
 function inputClass(error?: string): string {
