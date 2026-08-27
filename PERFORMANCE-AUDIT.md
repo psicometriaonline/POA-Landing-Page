@@ -71,6 +71,52 @@ de TBT e custo relevante do GTM e das tags executadas por ele.
 - A mídia real do hero só é selecionada em viewports desktop
 - Logos de header e footer possuem dimensões explícitas
 
+## Terceira medição publicada
+
+Relatório mobile do PageSpeed Insights de 27 de agosto de 2026, às 15:02
+(EDT), executado no domínio oficial com Lighthouse 13.4.1, Moto G Power
+emulado e rede Slow 4G:
+
+https://pagespeed.web.dev/analysis/https-academy-po-psicometriaonline-com-br/48qxc84w0n?form_factor=mobile
+
+| Métrica de laboratório | Antes | Após a 1ª rodada | Após a 2ª rodada | Evolução total |
+| --- | ---: | ---: | ---: | ---: |
+| Performance | 38 | 55 | 70 | +32 pontos |
+| FCP | 2,9 s | 1,4 s | 1,3 s | -55,2% |
+| LCP | 10,3 s | 9,1 s | 8,8 s | -14,6% |
+| Total Blocking Time | 1.160 ms | 750 ms | 200 ms | -82,8% |
+| Speed Index | 8,6 s | 4,0 s | 3,9 s | -54,7% |
+| CLS | 0 | 0 | 0 | mantido |
+
+O score evoluiu **38 → 55 → 70**. O principal ganho desta rodada foi no
+Total Blocking Time, que caiu 73,3% em relação à medição anterior. FCP e
+Speed Index permaneceram rápidos. O LCP melhorou apenas 300 ms nesta rodada e
+continua sendo o limitador do score.
+
+O elemento de LCP continua sendo o H1 do hero (“Aprenda análise de dados…”).
+O relatório registrou 1.520 ms de atraso de renderização do elemento. Como o
+H1 já é entregue sem animação ou atraso artificial, o resultado reforça que a
+próxima investigação deve separar o custo de renderização do app do trabalho
+disparado pelas tags de terceiros.
+
+### Custo de terceiros na terceira medição
+
+| Terceiro | Transferência | Thread principal |
+| --- | ---: | ---: |
+| Google Tag Manager e tags carregadas por ele | 491 KiB | 283 ms |
+| Meta/Facebook | 193 KiB | 129 ms |
+| Google Analytics legado | 23 KiB | 22 ms |
+| Umami | 5 KiB | 2 ms |
+
+Na auditoria de execução de JavaScript, o grupo do Google Tag Manager consumiu
+345 ms de CPU (247 ms em avaliação e 94 ms em parse), enquanto o código próprio
+consumiu 285 ms. O Meta/Facebook consumiu 170 ms de CPU (122 ms em avaliação e
+34 ms em parse). O Umami registrou o pageview com impacto mínimo.
+
+Os dados de campo ainda cobrem 28 de julho a 24 de agosto de 2026 e, portanto,
+não refletem esta publicação: LCP 3,2 s, INP 282 ms, FCP 2,5 s, TTFB 1,2 s e
+CLS 0.
+
 ## Entrega e terceiros
 
 Na versão publicada anterior à segunda rodada, os assets com hash já recebem
@@ -111,7 +157,16 @@ separado das tags de terceiros — continuar dominando o LCP.
 - `npm run build`: aprovado
 - Revisão visual da home e da página de planos: aprovada
 - Revisão técnica final: aprovada sem bloqueios
+- Build publicado confirmado no domínio oficial: o bundle principal possui o
+  mesmo hash e tamanho do build local otimizado
+- Pageview confirmado no relatório: GTM, Meta PageView, Google Analytics e
+  envio do Umami foram observados no carregamento real
+- UTMs e `src` confirmados no bundle publicado e preservados em
+  `sessionStorage` até a montagem da URL da Hotmart
+- Endpoint de lead, evento `lead_captured` e checkout Hotmart confirmados no
+  chunk publicado do modal; a validação do endpoint usa o honeypot para não
+  criar um contato falso no CRM
 
-Uma nova medição do PageSpeed deve ser feita na URL publicada depois do deploy.
-Os dados de campo do Chrome levam tempo para refletir a nova versão; a comparação
-imediata deve usar os dados de laboratório e, posteriormente, os dados reais.
+Os dados de campo do Chrome levam tempo para refletir a nova versão. Uma nova
+leitura após o fechamento da janela móvel deve verificar se o LCP real melhora
+e se a aprovação dos Core Web Vitals acompanha o ganho de laboratório.
