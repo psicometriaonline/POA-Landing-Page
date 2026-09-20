@@ -857,8 +857,7 @@ export function HubSection() {
           <h2
             className="text-6xl md:text-[10rem] leading-[1] mb-6 tracking-wide font-heading font-bold"
             style={{
-              color: "transparent",
-              WebkitTextStroke: "2px rgba(255,255,255,0.9)",
+              color: "#FFFFFF",
             }}
             data-testid="text-hub-label"
           >
