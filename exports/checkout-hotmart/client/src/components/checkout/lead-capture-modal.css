@@ -1,0 +1,103 @@
+.lead-phone-input .react-tel-input .form-control {
+  width: 100%;
+  height: 52px;
+  border-radius: 1rem;
+  border: 1px solid #e2e5ea;
+  background: #fafbfc;
+  padding-left: 58px;
+  font-size: 0.95rem;
+  color: #0a2e76;
+  font-family: inherit;
+}
+
+.lead-phone-input .react-tel-input .form-control:focus {
+  border-color: #0065ff;
+  box-shadow: none;
+}
+
+.lead-phone-input-error .react-tel-input .form-control {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.lead-phone-input .react-tel-input .flag-dropdown {
+  border: none;
+  background: transparent;
+  border-radius: 1rem 0 0 1rem;
+}
+
+.lead-phone-input .react-tel-input .selected-flag {
+  width: 50px;
+  padding-left: 14px;
+  border-radius: 1rem 0 0 1rem;
+  background: transparent;
+}
+
+.lead-phone-input .react-tel-input .selected-flag:hover,
+.lead-phone-input .react-tel-input .selected-flag.open,
+.lead-phone-input .react-tel-input .flag-dropdown.open {
+  background: transparent;
+}
+
+.lead-phone-input .react-tel-input .country-list {
+  border-radius: 1rem;
+  border: 1px solid #e2e5ea;
+  box-shadow: 0 12px 32px rgba(10, 46, 118, 0.12);
+  max-height: 240px;
+  width: 300px;
+}
+
+.lead-phone-input .react-tel-input .country-list .search {
+  padding: 10px;
+}
+
+.lead-phone-input .react-tel-input .country-list .search-box {
+  width: 100%;
+  margin-left: 0;
+  height: 38px;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e5ea;
+  font-size: 0.875rem;
+  padding: 0 12px;
+}
+
+.lead-phone-input .react-tel-input .country-list .country {
+  padding: 9px 12px;
+  font-size: 0.875rem;
+  color: #0a2e76;
+}
+
+.lead-phone-input .react-tel-input .country-list .country .dial-code {
+  color: hsl(215, 15%, 55%);
+}
+
+.lead-phone-input .react-tel-input .country-list .country:hover,
+.lead-phone-input .react-tel-input .country-list .country.highlight {
+  background: #f4f5f7;
+}
+
+@media (max-width: 639px) {
+  .lead-phone-input .react-tel-input .form-control {
+    height: 44px;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .lead-phone-input .react-tel-input .flag-dropdown,
+  .lead-phone-input .react-tel-input .selected-flag {
+    border-radius: 0.75rem 0 0 0.75rem;
+  }
+
+  .lead-phone-input .react-tel-input .country-list {
+    width: 260px;
+  }
+}
+
+@keyframes ctaGrow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.animate-cta-grow {
+  animation: ctaGrow 1.8s ease-in-out infinite;
+}
