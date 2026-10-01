@@ -4,6 +4,7 @@ import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
 import { log } from "./log";
+import { CAMPAIGN_REDIRECT, createCampaignRedirect } from "./campaign-redirect";
 
 export { log };
 
@@ -13,6 +14,11 @@ const httpServer = createServer(app);
 // Atrás do proxy do Replit: garante que req.ip seja o IP real do visitante
 // (necessário para o rate limit de /api/leads funcionar por cliente).
 app.set("trust proxy", 1);
+
+app.use(createCampaignRedirect({
+  enabled: CAMPAIGN_REDIRECT.enabled,
+  production: process.env.NODE_ENV === "production",
+}));
 
 app.use(compression());
 
