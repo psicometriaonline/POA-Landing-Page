@@ -8,18 +8,19 @@ import { once } from "node:events";
 import { request } from "node:http";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
+import { CAMPAIGN_REDIRECT } from "../server/campaign-redirect";
 
 const result = await build({
   stdin: {
     contents: `
       import express from "express";
       import { createServer } from "node:http";
-      import { createCampaignRedirect } from "./server/campaign-redirect";
+      import { CAMPAIGN_REDIRECT, createCampaignRedirect } from "./server/campaign-redirect";
       import { registerRoutes } from "./server/routes";
       import { serveStatic } from "./server/static";
       (async () => {
         const ports = [];
-        for (const enabled of [true, false]) {
+        for (const enabled of [true, false, CAMPAIGN_REDIRECT.enabled]) {
           const app = express();
           const server = createServer(app);
           app.set("trust proxy", 1);
@@ -89,6 +90,19 @@ function call(port: number, path: string, host: string, method = "GET") {
 try {
   const host = "academy-po.psicometriaonline.com.br";
   const query = "?utm_source=meta&src=one&src=two&empty=&x=a+b&x=%2b";
+  // Exercise the actual shipping switch as well as both hypothetical states.
+  for (const path of ["/", "/planos", "/sobre", "/legal/termos", "/legal/privacidade"]) {
+    const current = await call(ports[2], path + query, host);
+    if (CAMPAIGN_REDIRECT.enabled) {
+      assert.equal(current.status, 302);
+      assert.equal(current.headers.location, CAMPAIGN_REDIRECT.destination + query);
+    } else {
+      assert.equal(current.status, 200);
+      assert.equal(current.headers.location, undefined);
+      assert.equal(current.headers["cache-control"], "no-cache");
+      assert.match(current.body, /id="root"/);
+    }
+  }
   const redirect = await call(ports[0], "/planos" + query, host);
   assert.equal(redirect.status, 302);
   assert.equal(redirect.headers.location, "https://eternos.psicometriaonline.com.br/" + query);

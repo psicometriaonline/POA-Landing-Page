@@ -1,9 +1,15 @@
 # Redirecionamento temporário para Eternos
 
-## Ativação
+## Estado atual: campanha encerrada
 
-A chave `enabled` em `server/campaign-redirect.ts` está em `true`.
-Após **publicar** esta versão, o servidor redireciona GET/HEAD das páginas
+A chave `enabled` em `server/campaign-redirect.ts` está em `false`.
+Após **publicar** esta versão, o domínio volta a exibir a Academy sem
+redirecionamento. Até a publicação, permanece o comportamento da versão anterior.
+
+## Ativação em uma futura campanha
+
+Somente se uma nova campanha for autorizada, alterar `enabled` para `true`
+e publicar. Quando ativado, o servidor redireciona GET/HEAD das páginas
 do host `academy-po.psicometriaonline.com.br` para
 `https://eternos.psicometriaonline.com.br/`.
 
@@ -73,7 +79,10 @@ Depois de publicar, testar uma URL sem dados pessoais:
 curl -sS -D - -o /dev/null 'https://academy-po.psicometriaonline.com.br/?utm_source=teste&src=campanha&sck=a%2Bb&x=1&x=2'
 ```
 
-Esperado: `302`, `Cache-Control: no-store, max-age=0` e
+Com a campanha encerrada, esperado: `200`, HTML da Academy e nenhum
+header `Location`.
+
+Somente com a campanha ativa, esperado: `302`, `Cache-Control: no-store, max-age=0` e
 `Location: https://eternos.psicometriaonline.com.br/?utm_source=teste&src=campanha&sck=a%2Bb&x=1&x=2`.
 Conferir também `/planos`, HTTPS e HTTP (este pode passar primeiro pela conversão
 automática do proxy para HTTPS), e a URL final no navegador. Não enviar leads
