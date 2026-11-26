@@ -1,17 +1,12 @@
-# Redirecionamento temporário para Eternos
+# Redirecionamento temporário para Black
 
-## Estado atual: campanha encerrada
+## Estado atual: campanha ativa
 
-A chave `enabled` em `server/campaign-redirect.ts` está em `false`.
-Após **publicar** esta versão, o domínio volta a exibir a Academy sem
-redirecionamento. Até a publicação, permanece o comportamento da versão anterior.
-
-## Ativação em uma futura campanha
-
-Somente se uma nova campanha for autorizada, alterar `enabled` para `true`
-e publicar. Quando ativado, o servidor redireciona GET/HEAD das páginas
+A chave `enabled` em `server/campaign-redirect.ts` está em `true`.
+Após **publicar** esta versão, o servidor redireciona GET/HEAD das páginas
 do host `academy-po.psicometriaonline.com.br` para
-`https://eternos.psicometriaonline.com.br/`.
+`https://black.psicometriaonline.com.br/`. Até a publicação, permanece o
+comportamento da versão anterior (Academy sem redirecionamento).
 
 O status é **302**, com `Cache-Control: no-store, max-age=0`, sem renderizar
 a página antiga. Não é uma mudança de DNS. Mantenha este deployment e seu
@@ -19,7 +14,7 @@ domínio ativos enquanto precisar do redirecionamento.
 
 Páginas contempladas: `/`, `/index.html`, `/sobre`, `/planos`,
 `/legal/termos` e `/legal/privacidade` (também com barra final).
-Todas levam à raiz de Eternos, não ao caminho equivalente.
+Todas levam à raiz de Black, não ao caminho equivalente.
 Rotas desconhecidas continuam com o comportamento original, por segurança.
 APIs, arquivos, endpoints técnicos e métodos POST/PUT/PATCH/DELETE/OPTIONS
 não são redirecionados. O preview e o domínio `replit.app` continuam normais.
@@ -31,7 +26,7 @@ os parâmetros, sua ordem, chaves repetidas, valores vazios, `+` e `%xx`:
 
 ```text
 https://academy-po.psicometriaonline.com.br/planos?utm_source=meta&src=promo&sck=abc
-https://eternos.psicometriaonline.com.br/?utm_source=meta&src=promo&sck=abc
+https://black.psicometriaonline.com.br/?utm_source=meta&src=promo&sck=abc
 ```
 
 Não são usados parâmetros como `redirect` para escolher o destino: ele é fixo.
@@ -42,7 +37,7 @@ Limites:
   antigas que estejam apenas no sessionStorage do navegador.
 - Cookies e armazenamento do domínio antigo não são migrados.
 - A chegada dos parâmetros ao destino não comprova que analytics ou checkout
-  de Eternos os capturam: essa configuração deve ser validada no site destino.
+  de Black os capturam: essa configuração deve ser validada no site destino.
 - O trecho após `#` não é enviado ao servidor; não use fragmentos para UTMs.
 - Analytics da página antiga não executam nos acessos redirecionados;
   as visitas devem ser medidas no destino.
@@ -79,11 +74,11 @@ Depois de publicar, testar uma URL sem dados pessoais:
 curl -sS -D - -o /dev/null 'https://academy-po.psicometriaonline.com.br/?utm_source=teste&src=campanha&sck=a%2Bb&x=1&x=2'
 ```
 
-Com a campanha encerrada, esperado: `200`, HTML da Academy e nenhum
+Com a campanha encerrada (`enabled: false`), esperado: `200`, HTML da Academy e nenhum
 header `Location`.
 
-Somente com a campanha ativa, esperado: `302`, `Cache-Control: no-store, max-age=0` e
-`Location: https://eternos.psicometriaonline.com.br/?utm_source=teste&src=campanha&sck=a%2Bb&x=1&x=2`.
+Com a campanha ativa (estado atual), esperado: `302`, `Cache-Control: no-store, max-age=0` e
+`Location: https://black.psicometriaonline.com.br/?utm_source=teste&src=campanha&sck=a%2Bb&x=1&x=2`.
 Conferir também `/planos`, HTTPS e HTTP (este pode passar primeiro pela conversão
 automática do proxy para HTTPS), e a URL final no navegador. Não enviar leads
 reais apenas para testar o redirect.

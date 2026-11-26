@@ -5,9 +5,9 @@ import type { RequestHandler } from "express";
  * This is intentionally code configuration, not a public endpoint.
  */
 export const CAMPAIGN_REDIRECT = {
-  enabled: false,
+  enabled: true,
   sourceHost: "academy-po.psicometriaonline.com.br",
-  destination: "https://eternos.psicometriaonline.com.br/",
+  destination: "https://black.psicometriaonline.com.br/",
 } as const;
 
 // Explicit frontend routes: never intercept APIs, files or health checks.

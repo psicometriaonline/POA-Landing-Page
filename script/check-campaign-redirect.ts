@@ -105,7 +105,7 @@ try {
   }
   const redirect = await call(ports[0], "/planos" + query, host);
   assert.equal(redirect.status, 302);
-  assert.equal(redirect.headers.location, "https://eternos.psicometriaonline.com.br/" + query);
+  assert.equal(redirect.headers.location, CAMPAIGN_REDIRECT.destination + query);
   assert.equal(redirect.headers["cache-control"], "no-store, max-age=0");
   assert.equal(redirect.body, "");
 

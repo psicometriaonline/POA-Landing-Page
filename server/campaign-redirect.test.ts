@@ -110,7 +110,7 @@ for (const path of [
 
 for (const host of [
   "academy-landingpage.replit.app", "preview.replit.dev",
-  "eternos.psicometriaonline.com.br", "localhost",
+  "black.psicometriaonline.com.br", "localhost",
   "academy-po.psicometriaonline.com.br.evil.example",
 ]) {
   test(`other host bypass, even with spoofed forwarded host: ${host}`, async () => {
