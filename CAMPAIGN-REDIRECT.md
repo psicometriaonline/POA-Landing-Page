@@ -1,12 +1,17 @@
 # Redirecionamento temporário para Black
 
-## Estado atual: campanha ativa
+## Estado atual: campanha encerrada
 
-A chave `enabled` em `server/campaign-redirect.ts` está em `true`.
-Após **publicar** esta versão, o servidor redireciona GET/HEAD das páginas
-do host `academy-po.psicometriaonline.com.br` para
-`https://black.psicometriaonline.com.br/`. Até a publicação, permanece o
-comportamento da versão anterior (Academy sem redirecionamento).
+A chave `enabled` em `server/campaign-redirect.ts` está em `false`.
+Após **publicar** esta versão, o domínio volta a exibir a Academy sem
+redirecionamento. Até a publicação, permanece o comportamento da versão anterior.
+
+## Ativação em uma futura campanha
+
+Somente se uma nova campanha for autorizada, alterar `enabled` para `true`
+(e `destination`, se necessário) e publicar. Quando ativado, o servidor
+redireciona GET/HEAD das páginas do host `academy-po.psicometriaonline.com.br`
+para `https://black.psicometriaonline.com.br/`.
 
 O status é **302**, com `Cache-Control: no-store, max-age=0`, sem renderizar
 a página antiga. Não é uma mudança de DNS. Mantenha este deployment e seu
@@ -74,10 +79,10 @@ Depois de publicar, testar uma URL sem dados pessoais:
 curl -sS -D - -o /dev/null 'https://academy-po.psicometriaonline.com.br/?utm_source=teste&src=campanha&sck=a%2Bb&x=1&x=2'
 ```
 
-Com a campanha encerrada (`enabled: false`), esperado: `200`, HTML da Academy e nenhum
+Com a campanha encerrada (estado atual), esperado: `200`, HTML da Academy e nenhum
 header `Location`.
 
-Com a campanha ativa (estado atual), esperado: `302`, `Cache-Control: no-store, max-age=0` e
+Somente com a campanha ativa (`enabled: true`), esperado: `302`, `Cache-Control: no-store, max-age=0` e
 `Location: https://black.psicometriaonline.com.br/?utm_source=teste&src=campanha&sck=a%2Bb&x=1&x=2`.
 Conferir também `/planos`, HTTPS e HTTP (este pode passar primeiro pela conversão
 automática do proxy para HTTPS), e a URL final no navegador. Não enviar leads

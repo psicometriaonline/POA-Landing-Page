@@ -5,7 +5,7 @@ import type { RequestHandler } from "express";
  * This is intentionally code configuration, not a public endpoint.
  */
 export const CAMPAIGN_REDIRECT = {
-  enabled: true,
+  enabled: false,
   sourceHost: "academy-po.psicometriaonline.com.br",
   destination: "https://black.psicometriaonline.com.br/",
 } as const;
