@@ -90,6 +90,14 @@ const featureTable: CategoryGroup[] = [
     ],
   },
   {
+    category: "Ferramentas de Revisão Textual",
+    rows: [
+      { label: "Revisão ortográfica e estilística", values: [false, true, true] },
+      { label: "Tradução de textos acadêmicos", values: [false, true, true] },
+      { label: "Revisão de normas", values: [false, true, true] },
+    ],
+  },
+  {
     category: "Recursos Didáticos",
     rows: [
       { label: "Biblioteca Eletrônica", values: [true, true, true] },
@@ -643,6 +651,14 @@ const detailedResources: DetailedResourceGroup[] = [
       { name: "Calculadora de Tamanho de Efeito", plans: [true, true, true] },
       { name: "Classificador de Análises Estatísticas", plans: [true, true, true] },
       { name: "Gerador de Sintaxe em R", plans: [true, true, true] },
+    ],
+  },
+  {
+    category: "Ferramentas de Revisão Textual",
+    rows: [
+      { name: "Revisão ortográfica e estilística", plans: [false, true, true] },
+      { name: "Tradução de textos acadêmicos", plans: [false, true, true] },
+      { name: "Revisão de normas", plans: [false, true, true] },
     ],
   },
   {
