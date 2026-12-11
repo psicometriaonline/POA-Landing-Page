@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ArrowRight, Users, Calculator, Sparkles, BookOpen, Code, BarChart3, X } from "lucide-react";
+import { ArrowRight, Users, Calculator, Sparkles, BookOpen, Code, BarChart3, FileText, X } from "lucide-react";
 import { toolImages } from "./tool-modal";
 import { PlansLink } from "@/components/ui/plans-link";
 
@@ -30,6 +30,12 @@ const tools = [
     title: "Gerador de Sintaxe em R",
     description: "Crie sintaxes em R prontas para rodar, respondendo apenas algumas perguntas.",
     detail: "Responda perguntas simples sobre suas variáveis e delineamento, e receba a sintaxe completa em R pronta para copiar e executar no RStudio, com comentários explicativos linha a linha para que você aprenda enquanto analisa.",
+  },
+  {
+    icon: FileText,
+    title: "Revisores de Escrita Acadêmica",
+    description: "Revise, traduza e ajuste às normas o seu texto acadêmico, direto no arquivo Word.",
+    detail: "Envie o seu arquivo .docx e escolha a ferramenta. O Revisor de Texto corrige ortografia, gramática e pontuação, ou faz uma revisão mais profunda de clareza e coesão. A Tradução converte o texto para outro idioma e preserva a terminologia científica. As Normas Acadêmicas ajustam citações e referências à APA, à ABNT ou à Vancouver. Você recebe o arquivo com as alterações marcadas e uma versão limpa, pronta para enviar.",
   },
   {
     icon: BookOpen,
