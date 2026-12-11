@@ -48,7 +48,11 @@ const tools = [
     isNew: true,
     title: "Revisores de Escrita Acadêmica",
     description: "Revise, traduza e ajuste às normas o seu texto acadêmico, direto no arquivo Word.",
-    detail: "Envie o seu arquivo .docx e escolha a ferramenta. O Revisor de Texto corrige ortografia, gramática e pontuação, ou faz uma revisão mais profunda de clareza e coesão. A Tradução converte o texto para outro idioma e preserva a terminologia científica. As Normas Acadêmicas ajustam citações e referências à APA, à ABNT ou à Vancouver. Você recebe o arquivo com as alterações marcadas e uma versão limpa, pronta para enviar.",
+    detail: (
+      <>
+        Envie o seu arquivo .docx e escolha a ferramenta. O <strong>Revisor de Texto</strong> corrige ortografia, gramática e pontuação, ou faz uma revisão mais profunda de clareza e coesão. A <strong>Tradução</strong> converte o texto para outro idioma e preserva a terminologia científica. As <strong>Normas Acadêmicas</strong> ajustam citações e referências à APA, à ABNT ou à Vancouver. Você recebe o arquivo com as alterações marcadas e uma versão limpa, pronta para enviar.
+      </>
+    ),
   },
 ];
 
