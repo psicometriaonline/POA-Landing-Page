@@ -11,7 +11,7 @@ export const toolImages: string[] = [
   imgTamanhoEfeito,
   imgClassificador,
   imgGeradorSintaxe,
-  imgRevisoresEscrita,
   imgGlossario,
   imgBiblioteca,
+  imgRevisoresEscrita,
 ];

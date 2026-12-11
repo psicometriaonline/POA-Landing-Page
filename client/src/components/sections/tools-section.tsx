@@ -32,12 +32,6 @@ const tools = [
     detail: "Responda perguntas simples sobre suas variáveis e delineamento, e receba a sintaxe completa em R pronta para copiar e executar no RStudio, com comentários explicativos linha a linha para que você aprenda enquanto analisa.",
   },
   {
-    icon: FileText,
-    title: "Revisores de Escrita Acadêmica",
-    description: "Revise, traduza e ajuste às normas o seu texto acadêmico, direto no arquivo Word.",
-    detail: "Envie o seu arquivo .docx e escolha a ferramenta. O Revisor de Texto corrige ortografia, gramática e pontuação, ou faz uma revisão mais profunda de clareza e coesão. A Tradução converte o texto para outro idioma e preserva a terminologia científica. As Normas Acadêmicas ajustam citações e referências à APA, à ABNT ou à Vancouver. Você recebe o arquivo com as alterações marcadas e uma versão limpa, pronta para enviar.",
-  },
-  {
     icon: BookOpen,
     title: "Glossário de Termos Psicométricos e Estatísticos",
     description: "Definições rápidas e objetivas para consultas no momento em que surgem dúvidas conceituais.",
@@ -49,7 +43,22 @@ const tools = [
     description: "Acesse centenas de artigos científicos que resolvem problemas metodológicos da sua pesquisa.",
     detail: "Uma coleção curada com centenas de artigos organizados por área temática e técnica estatística. Cada artigo foi selecionado por resolver um problema metodológico concreto, com aplicações diretas para dissertações, teses e publicações.",
   },
+  {
+    icon: FileText,
+    isNew: true,
+    title: "Revisores de Escrita Acadêmica",
+    description: "Revise, traduza e ajuste às normas o seu texto acadêmico, direto no arquivo Word.",
+    detail: "Envie o seu arquivo .docx e escolha a ferramenta. O Revisor de Texto corrige ortografia, gramática e pontuação, ou faz uma revisão mais profunda de clareza e coesão. A Tradução converte o texto para outro idioma e preserva a terminologia científica. As Normas Acadêmicas ajustam citações e referências à APA, à ABNT ou à Vancouver. Você recebe o arquivo com as alterações marcadas e uma versão limpa, pronta para enviar.",
+  },
 ];
+
+function NewBadge() {
+  return (
+    <span className="ml-1.5 inline-block align-middle px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-green-500 text-white leading-none whitespace-nowrap">
+      Novo
+    </span>
+  );
+}
 
 function ToolPreview({ toolIndex, onClose }: { toolIndex: number; onClose: () => void }) {
   const tool = tools[toolIndex];
@@ -228,6 +237,7 @@ export function ToolsSection() {
                   <div className="flex flex-col flex-1 min-w-0">
                     <h3 className="text-[14px] font-bold text-[#0A2E76] font-heading leading-snug">
                       {tool.title}
+                      {tool.isNew && <NewBadge />}
                     </h3>
                     <p className="text-[13px] text-[hsl(215,15%,45%)] leading-snug">
                       {tool.description}
@@ -296,6 +306,7 @@ export function ToolsSection() {
                     <div className="flex flex-col flex-1 min-w-0">
                       <h3 className="text-[14px] font-bold text-[#0A2E76] font-heading leading-snug">
                         {tool.title}
+                        {tool.isNew && <NewBadge />}
                       </h3>
                       <p className="text-[13px] text-[hsl(215,15%,45%)] leading-snug">
                         {tool.description}
