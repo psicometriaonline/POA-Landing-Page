@@ -17,7 +17,7 @@ export function HeroSection() {
       className="relative overflow-hidden pt-24 pb-10 md:pt-28 md:pb-14"
       style={{ backgroundColor: "#f1f1f1" }}
     >
-      <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-6 text-center">
+      <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-4 sm:px-6 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E2E5EA] text-[#0A2E76] text-body-sm shadow-sm mb-4">
           <span className="relative flex h-3 w-3">
             <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
@@ -25,9 +25,14 @@ export function HeroSection() {
           <span className="font-medium">783 pesquisadores online agora</span>
         </div>
 
-        {/* Reduzido nas telas estreitas: a 2,75rem o título ocupa cinco linhas
-            num iPhone SE e leva o CTA para fora da dobra. */}
-        <h1 className="text-[1.9rem] sm:text-display-sm md:text-[2.75rem] text-[#0A2E76] font-heading mb-5 leading-[1.1] max-w-3xl">
+        {/*
+          Os tamanhos são medidos, não estéticos: o título precisa caber em
+          duas linhas no desktop e em no máximo três no celular. Por isso ele
+          usa a largura inteira do container (sem max-w) e, no celular, um
+          tamanho fluido — num Android de 360px a mesma fonte de um iPhone 14
+          quebraria numa quarta linha.
+        */}
+        <h1 className="text-[clamp(1.25rem,5.6vw,1.5rem)] md:text-[2rem] lg:text-[2.5rem] text-[#0A2E76] font-heading mb-5 leading-[1.1]">
           Aprenda análise de dados e{" "}
           <span className="text-[#0065FF]">nunca mais dependa dos outros</span>{" "}
           para rodar as suas análises.
