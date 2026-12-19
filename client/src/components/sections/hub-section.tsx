@@ -1052,7 +1052,7 @@ export function HubSection() {
                         data-testid="button-hub-plans"
                         className="bg-[#0065FF] text-white border-[#0065FF] font-semibold px-6"
                       >
-                        Ver planos
+                        Ver planos e começar
                         <ArrowRight className="w-4 h-4 ml-2" />
                       </Button>
                     </PlansLink>
@@ -1212,7 +1212,7 @@ export function HubSection() {
                   data-testid="button-hub-plans-mobile"
                   className="bg-[#0065FF] text-white border-[#0065FF] font-semibold w-full"
                 >
-                  Ver planos
+                  Ver planos e começar
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </PlansLink>

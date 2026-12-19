@@ -40,7 +40,7 @@ export function HeroSection() {
             size="lg"
             className="h-12 bg-[#0065FF] text-white border-[#0065FF] font-semibold px-8 whitespace-nowrap"
           >
-            Quero entrar para a Academy
+            Quero analisar meus próprios dados
           </Button>
         </PlansLink>
 
