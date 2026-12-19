@@ -144,6 +144,13 @@ export function SalesVideo() {
   // valor acessível (aria-valuenow) continua sendo a fração real decorrida.
   const visualProgress = ended ? 1 : Math.min(0.985, Math.pow(progress, 0.55));
 
+  // No celular a miniatura e o aviso de prova social disputam o mesmo canto.
+  // A classe deixa o CSS esconder o aviso enquanto o vídeo está ancorado.
+  useEffect(() => {
+    document.body.classList.toggle("poa-video-docked", mini);
+    return () => document.body.classList.remove("poa-video-docked");
+  }, [mini]);
+
   useEffect(() => {
     const slot = slotRef.current;
     if (!slot) return;

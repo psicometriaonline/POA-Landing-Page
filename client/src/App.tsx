@@ -20,6 +20,11 @@ const WhatsAppButton = lazy(() =>
     default: module.WhatsAppButton,
   })),
 );
+const StickyCtaBar = lazy(() =>
+  import("@/components/ui/sticky-cta-bar").then((module) => ({
+    default: module.StickyCtaBar,
+  })),
+);
 const SocialProofToast = lazy(() =>
   import("@/components/ui/social-proof-toast").then((module) => ({
     default: module.SocialProofToast,
@@ -76,6 +81,7 @@ function DeferredExtras() {
   if (!ready) return null;
   return (
     <Suspense fallback={null}>
+      <StickyCtaBar />
       <WhatsAppButton />
       <SocialProofToast />
     </Suspense>

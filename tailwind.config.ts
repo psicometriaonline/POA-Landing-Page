@@ -7,7 +7,10 @@ export default {
     "./client/src/*.{js,jsx,ts,tsx}",
     "./client/src/{hooks,lib,pages}/**/*.{js,jsx,ts,tsx}",
     "./client/src/components/{checkout,layout,sections}/**/*.{js,jsx,ts,tsx}",
-    "./client/src/components/ui/{badge,button,card,dialog,input,label,plans-link,separator,sheet,skeleton,social-proof-toast,toast,toggle,tooltip,whatsapp-button}.tsx",
+    // Lista nominal, não um glob: o pacote ui/ tem dezenas de componentes não
+    // usados e varrer todos incharia o CSS. Componente novo aqui dentro
+    // precisa ser adicionado a esta linha, senão nasce sem estilo nenhum.
+    "./client/src/components/ui/{badge,button,card,dialog,input,label,plans-link,separator,sheet,skeleton,social-proof-toast,sticky-cta-bar,toast,toggle,tooltip,whatsapp-button}.tsx",
   ],
   theme: {
     extend: {
