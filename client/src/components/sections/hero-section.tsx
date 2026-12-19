@@ -18,13 +18,6 @@ export function HeroSection() {
       style={{ backgroundColor: "#f1f1f1" }}
     >
       <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-4 sm:px-6 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E2E5EA] text-[#0A2E76] text-body-sm shadow-sm mb-4">
-          <span className="relative flex h-3 w-3">
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
-          </span>
-          <span className="font-medium">783 pesquisadores online agora</span>
-        </div>
-
         {/*
           Os tamanhos são medidos, não estéticos: o título precisa caber em
           duas linhas no desktop e em no máximo três no celular. Por isso ele
