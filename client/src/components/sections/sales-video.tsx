@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import {
   AlertCircle,
   Maximize2,
@@ -121,7 +120,6 @@ export function SalesVideo() {
   const listeningRef = useRef(false);
   const lastSavedSecondRef = useRef(0);
   const durationRef = useRef(FALLBACK_LENGTH_SECONDS);
-  const previewPausedOffscreen = useRef(false);
 
   const [attempt, setAttempt] = useState(0);
   const [phase, setPhase] = useState<VideoPhase>("loading");
@@ -137,60 +135,14 @@ export function SalesVideo() {
   const [pastVideo, setPastVideo] = useState(false);
   const [miniDismissed, setMiniDismissed] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [mobile, setMobile] = useState(false);
-  const [headerHeight, setHeaderHeight] = useState(96);
 
-  const mini =
-    pastVideo && !miniDismissed && (phase === "active" || (!mobile && phase === "preview"));
-  const compact = mini && mobile;
+  // A miniatura vale também durante o preview mudo: ao rolar a página o vídeo
+  // continua tocando no canto, em vez de ficar para trás.
+  const mini = pastVideo && !miniDismissed && (phase === "active" || phase === "preview");
 
   // Avanço visual adiantado no início e arrastado no fim, como em uma VSL. O
   // valor acessível (aria-valuenow) continua sendo a fração real decorrida.
   const visualProgress = ended ? 1 : Math.min(0.985, Math.pow(progress, 0.55));
-
-  useEffect(() => {
-    const media = window.matchMedia("(max-width: 639px)");
-    const update = () => setMobile(media.matches);
-    update();
-    media.addEventListener("change", update);
-
-    const header = document.querySelector('[data-testid="header"]');
-    const observer = new ResizeObserver(() => {
-      if (header) setHeaderHeight(header.getBoundingClientRect().height);
-    });
-    if (header) {
-      setHeaderHeight(header.getBoundingClientRect().height);
-      observer.observe(header);
-    }
-
-    return () => {
-      media.removeEventListener("change", update);
-      observer.disconnect();
-    };
-  }, []);
-
-  // A barra de áudio é fixa e cobriria o topo da página: a classe no body
-  // reserva a altura dela, e a variável leva a posição para o CSS.
-  useEffect(() => {
-    document.body.classList.toggle("poa-audio-docked", compact);
-    document.body.style.setProperty("--poa-audio-bar-top", `${headerHeight}px`);
-    return () => {
-      document.body.classList.remove("poa-audio-docked");
-    };
-  }, [compact, headerHeight]);
-
-  // No celular, o preview mudo fora da tela só gasta banda: pausa e retoma.
-  useEffect(() => {
-    const player = playerRef.current;
-    if (!player || phase !== "preview") return;
-    if (mobile && pastVideo) {
-      previewPausedOffscreen.current = true;
-      void player.pause().catch(() => setControlError("Não foi possível pausar o vídeo."));
-    } else if (previewPausedOffscreen.current) {
-      previewPausedOffscreen.current = false;
-      void player.play().catch(() => setPhase("blocked"));
-    }
-  }, [mobile, pastVideo, phase]);
 
   useEffect(() => {
     const slot = slotRef.current;
@@ -504,9 +456,8 @@ export function SalesVideo() {
       <div
         data-testid="sales-video-surface"
         data-mini={mini}
-        data-compact={compact}
         className={`poa-video-surface overflow-hidden rounded-xl border border-[#0065FF]/30 bg-[#0A2E76] shadow-[0_18px_55px_rgba(10,46,118,0.22)] ${
-          mini && !compact ? "poa-video-mini" : "absolute inset-0"
+          mini ? "poa-video-mini" : "absolute inset-0"
         }`}
       >
         <div
@@ -514,70 +465,7 @@ export function SalesVideo() {
           className="absolute inset-0 [&>div]:!h-full [&>div]:!w-full [&_iframe]:!h-full [&_iframe]:!w-full"
         />
 
-        {compact &&
-          createPortal(
-            <div
-              data-testid="sales-video-audio-bar"
-              style={{ top: headerHeight }}
-              className="fixed inset-x-0 z-[45] flex h-12 items-center gap-2 border-b border-[#0065FF]/40 bg-[#0A2E76] px-3 text-white shadow-lg"
-            >
-              <button
-                type="button"
-                disabled={controlBusy}
-                onClick={() => void control("playback")}
-                aria-label={ended ? "Assistir novamente" : paused ? "Retomar vídeo" : "Pausar vídeo"}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-              >
-                {ended ? <RotateCcw size={18} /> : paused ? <Play size={18} /> : <Pause size={18} />}
-              </button>
-
-              {soundRetry ? (
-                <button
-                  type="button"
-                  onClick={() => void enableSound()}
-                  className="h-10 flex-1 text-sm font-semibold text-white"
-                >
-                  Toque para ativar o som
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  aria-label="Voltar ao vídeo na página"
-                  onClick={backToVideo}
-                  className="flex h-10 flex-1 items-center justify-center gap-2 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-                >
-                  <Maximize2 size={16} aria-hidden="true" /> Voltar ao vídeo
-                </button>
-              )}
-
-              {speedControl}
-
-              <button
-                type="button"
-                aria-label="Fechar vídeo minimizado"
-                onClick={() => void dismissMini()}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-              >
-                <X size={18} aria-hidden="true" />
-              </button>
-
-              {controlError && (
-                <p role="alert" className="absolute inset-x-0 top-full bg-[#0A2E76] p-2 text-center text-xs text-white">
-                  {controlError}
-                </p>
-              )}
-
-              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-white/20">
-                <div
-                  className="h-full origin-left bg-[#4D9BFF]"
-                  style={{ transform: `scaleX(${visualProgress})` }}
-                />
-              </div>
-            </div>,
-            document.body,
-          )}
-
-        {soundRetry && phase === "active" && !compact && (
+        {soundRetry && phase === "active" && (
           <button
             type="button"
             onClick={() => void enableSound()}
@@ -587,7 +475,7 @@ export function SalesVideo() {
           </button>
         )}
 
-        {mini && !compact && (
+        {mini && (
           <div className="absolute right-2 top-2 z-20 flex gap-1">
             <button
               type="button"
@@ -608,7 +496,7 @@ export function SalesVideo() {
           </div>
         )}
 
-        {phase === "active" && !compact && (
+        {phase === "active" && (
           <div
             data-testid="sales-video-controls"
             className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3"

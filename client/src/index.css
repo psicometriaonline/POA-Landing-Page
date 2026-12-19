@@ -329,21 +329,27 @@ section:has(.poa-video-mini) {
 }
 
 @media (max-width: 639px) {
-  /* No celular a miniatura vira uma barra de áudio colada sob o cabeçalho. */
-  .poa-video-mini[data-compact="true"] {
-    width: 100%;
-    height: 48px;
-    aspect-ratio: auto;
-    right: 0;
-    bottom: auto;
-    border-radius: 0;
+  /* No celular a miniatura encolhe: na largura do desktop ela cobriria quase
+     toda a tela. Lado e altura seguem os do desktop, acima do WhatsApp. */
+  .poa-video-mini {
+    width: min(248px, 64vw);
   }
-  .poa-video-mini[data-compact="true"] [role="progressbar"] {
-    height: 2px;
+
+  /* Nesse tamanho o convite inteiro tapa o vídeo: fica só a chamada curta. */
+  .poa-video-mini button[aria-label^="Seu vídeo"] {
+    padding: 8px 12px;
   }
-  /* A barra é fixa: sem reservar a altura dela, cobriria o topo da página. */
-  body.poa-audio-docked {
-    padding-top: 48px;
+  .poa-video-mini button[aria-label^="Seu vídeo"] > span:first-of-type {
+    display: none;
+  }
+  .poa-video-mini button[aria-label^="Seu vídeo"] > span {
+    font-size: 13px;
+  }
+
+  /* O seletor de velocidade não cabe ao lado dos controles numa miniatura
+     de 248px; ele continua disponível com o vídeo em tamanho normal. */
+  .poa-video-mini [data-testid="sales-video-controls"] select {
+    display: none;
   }
 }
 
