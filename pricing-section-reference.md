@@ -145,7 +145,7 @@ const featureTable: CategoryGroup[] = [
         values: [true, true, true],
       },
       {
-        label: "Formação Avançada em Psicometria e Análise de Dados",
+        label: "Formação Avançada em Análise Quantitativa de Dados",
         sub: "Modelos Mistos, Metanálise, Psicometria, Dados Textuais e Estudos Epidemiológicos",
         values: [false, true, true],
       },

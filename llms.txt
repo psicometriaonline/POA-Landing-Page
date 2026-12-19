@@ -36,7 +36,7 @@ Psicometria Online Academy (POA) é a maior plataforma de formação em pesquisa
 - Cálculo de Tamanho Amostral
 - Zotero, Mendeley e EndNote
 
-**Formação Avançada em Psicometria e Análise de Dados** (Pro e Premium):
+**Formação Avançada em Análise Quantitativa de Dados** (Pro e Premium):
 - Modelos Lineares Generalizados (GLM) e Equações de Estimativas Generalizadas (GEE)
 - Modelos Multinível, Mediação e Moderação
 - Revisões da Literatura e Metanálise
