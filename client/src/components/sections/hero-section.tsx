@@ -14,7 +14,7 @@ export function HeroSection() {
   return (
     <section
       data-testid="section-hero"
-      className="relative overflow-hidden pt-24 pb-10 md:pt-28 md:pb-14"
+      className="relative overflow-hidden pt-32 pb-10 md:pt-36 md:pb-14"
       style={{ backgroundColor: "#f1f1f1" }}
     >
       <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-4 sm:px-6 text-center">
