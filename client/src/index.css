@@ -293,3 +293,56 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Vídeo de vendas: miniatura flutuante.
+
+   O mesmo iframe é reposicionado, nunca remontado — remontar reiniciaria o
+   Vimeo e o áudio junto. Por isso a miniatura é só mudança de posicionamento.
+   --------------------------------------------------------------------------- */
+.poa-video-mini {
+  position: fixed;
+  width: min(360px, calc(100vw - 32px));
+  aspect-ratio: 16 / 9;
+  right: 16px;
+  /* Acima do botão flutuante do WhatsApp (56px + 24px da base + folga),
+     que fica em z-50 e cobriria os controles da miniatura. */
+  bottom: 96px;
+  z-index: 40;
+}
+
+/* O hero cria contexto de empilhamento próprio; sem isto a miniatura fica
+   atrás de elementos sticky de outras seções. Diálogos seguem acima, em z-50. */
+section:has(.poa-video-mini) {
+  z-index: 45;
+}
+
+.poa-video-mini button[aria-label^="Seu vídeo"] {
+  padding: 10px 16px;
+  gap: 2px;
+}
+.poa-video-mini button[aria-label^="Seu vídeo"] > svg {
+  display: none;
+}
+.poa-video-mini button[aria-label^="Seu vídeo"] > span {
+  font-size: 14px;
+}
+
+@media (max-width: 639px) {
+  /* No celular a miniatura vira uma barra de áudio colada sob o cabeçalho. */
+  .poa-video-mini[data-compact="true"] {
+    width: 100%;
+    height: 48px;
+    aspect-ratio: auto;
+    right: 0;
+    bottom: auto;
+    border-radius: 0;
+  }
+  .poa-video-mini[data-compact="true"] [role="progressbar"] {
+    height: 2px;
+  }
+  /* A barra é fixa: sem reservar a altura dela, cobriria o topo da página. */
+  body.poa-audio-docked {
+    padding-top: 48px;
+  }
+}
