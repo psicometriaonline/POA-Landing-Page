@@ -346,3 +346,22 @@ section:has(.poa-video-mini) {
     padding-top: 48px;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Vídeo do hero.
+
+   A largura é limitada também pela altura livre da janela: num notebook baixo,
+   um vídeo de 768px empurraria o CTA para fora da primeira dobra. Os 450px
+   descontados são o que o resto do hero ocupa (cabeçalho, selo, título, CTA e
+   respiros). Se a conta der negativa, o clamp devolve o piso.
+   --------------------------------------------------------------------------- */
+.poa-hero-video {
+  max-width: 768px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .poa-hero-video {
+    max-width: clamp(320px, (100svh - 450px) * 16 / 9, 768px);
+  }
+}
