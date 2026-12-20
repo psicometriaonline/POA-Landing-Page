@@ -357,7 +357,7 @@ section:has(.poa-video-mini) {
    Vídeo do hero.
 
    A largura é limitada também pela altura livre da janela: num notebook baixo,
-   um vídeo de 768px empurraria o CTA para fora da primeira dobra. Os 380px
+   um vídeo de 768px empurraria o CTA para fora da primeira dobra. Os 400px
    descontados são o que o resto do hero ocupa (cabeçalho, selo, título, CTA e
    respiros). Se a conta der negativa, o clamp devolve o piso.
    --------------------------------------------------------------------------- */
@@ -368,7 +368,7 @@ section:has(.poa-video-mini) {
 
 @media (min-width: 768px) {
   .poa-hero-video {
-    max-width: clamp(320px, (100svh - 380px) * 16 / 9, 768px);
+    max-width: clamp(320px, (100svh - 400px) * 16 / 9, 768px);
   }
 }
 
