@@ -248,12 +248,12 @@ function MobileAccordion({ billing }: { billing: BillingPeriod }) {
           </div>
         ))}
 
-        <div className="flex flex-col gap-2 p-4 border-t-2 border-[#E2E5EA]">
+        <div className="grid grid-cols-3 gap-2 p-3 border-t-2 border-[#E2E5EA]">
           {planHeaders.map((plan) => (
             <Button
               key={plan.id}
               onClick={() => openCheckout(plan.id, billing)}
-              className="w-full bg-[#0065FF] text-white font-semibold hover:bg-[#0050CC]"
+              className="w-full h-auto py-2.5 px-1 bg-[#0065FF] text-white font-semibold hover:bg-[#0050CC] text-[11px] leading-tight whitespace-normal"
               data-testid={`mobile-plan-cta-${plan.id}`}
             >
               {plan.cta}
