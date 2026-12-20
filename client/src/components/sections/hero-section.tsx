@@ -1,6 +1,18 @@
 import { Button } from "@/components/ui/button";
 import { PlansLink } from "@/components/ui/plans-link";
 import { SalesVideo } from "@/components/sections/sales-video";
+import alunoVanessa from "@assets/optimized/Vanessa_Cesnik_1771207282488.webp";
+import alunoGustavo from "@assets/optimized/Gustavo_Pfister_Pirola_1771207282488.webp";
+import alunaFrancine from "@assets/optimized/Francine-Alves_1771207282487.webp";
+import alunaWalquiria from "@assets/optimized/Walquiria_de_Andrade_1771207282485.webp";
+import alunoMatheus from "@assets/optimized/Matheus_Felix_1771207282486.webp";
+
+/**
+ * São alunos reais, os mesmos que assinam depoimentos mais abaixo nesta
+ * página — e não rostos genéricos. Uma fileira de desconhecidos insinuando
+ * serem alunos diria menos e arriscaria mais.
+ */
+const alunos = [alunoVanessa, alunoGustavo, alunaFrancine, alunaWalquiria, alunoMatheus];
 
 /**
  * Hero com o vídeo de vendas como peça central.
@@ -35,12 +47,35 @@ export function HeroSection() {
           <SalesVideo />
         </div>
 
+        <div
+          className="mb-3 flex items-center gap-2.5"
+          data-testid="hero-social-proof"
+        >
+          <div className="flex -space-x-2">
+            {alunos.map((foto, i) => (
+              <img
+                key={i}
+                src={foto}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                width={28}
+                height={28}
+                className="h-7 w-7 rounded-full border-2 border-white object-cover"
+              />
+            ))}
+          </div>
+          <span className="text-xs font-semibold uppercase tracking-wide text-[hsl(215,15%,45%)]">
+            +9.000 alunos
+          </span>
+        </div>
+
         <PlansLink data-testid="button-hero-cta">
           <Button
             size="lg"
             className="h-12 bg-[#0065FF] text-white border-[#0065FF] font-semibold px-8 whitespace-nowrap"
           >
-            Quero entrar para a Academy
+            Quero analisar meus próprios dados
           </Button>
         </PlansLink>
 

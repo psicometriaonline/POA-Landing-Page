@@ -120,14 +120,15 @@ export function SocialProofToast() {
   return (
     <div
       aria-live="polite"
-      className={`fixed bottom-5 left-5 z-50 transition-all duration-700 ease-in-out ${
+      style={{ bottom: "calc(var(--poa-bottom-bar) + 1.25rem)" }}
+      className={`fixed left-5 z-50 transition-all duration-700 ease-in-out ${
         visible
           ? "translate-x-0 opacity-100"
           : "-translate-x-24 opacity-0 pointer-events-none"
       }`}
       data-testid="toast-social-proof"
     >
-      <div className="flex items-start gap-3 bg-white rounded-xl shadow-xl ring-1 ring-black/5 pl-3 pr-2.5 py-3 w-[19rem] max-w-[calc(100vw-2.5rem)]">
+      <div className="poa-social-toast flex items-start gap-3 bg-white rounded-xl shadow-xl ring-1 ring-black/5 pl-3 pr-2.5 py-3 w-[19rem] max-w-[calc(100vw-2.5rem)]">
         <div className="w-10 h-10 rounded-full bg-[#0065FF] text-white flex items-center justify-center font-semibold shrink-0">
           {kind === "purchase" ? name.charAt(0) : <Eye className="w-5 h-5" />}
         </div>

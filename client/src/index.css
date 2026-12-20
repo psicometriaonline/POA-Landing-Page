@@ -307,7 +307,7 @@
   right: 16px;
   /* Acima do botão flutuante do WhatsApp (56px + 24px da base + folga),
      que fica em z-50 e cobriria os controles da miniatura. */
-  bottom: 96px;
+  bottom: calc(var(--poa-bottom-bar) + 96px);
   z-index: 40;
 }
 
@@ -357,7 +357,7 @@ section:has(.poa-video-mini) {
    Vídeo do hero.
 
    A largura é limitada também pela altura livre da janela: num notebook baixo,
-   um vídeo de 768px empurraria o CTA para fora da primeira dobra. Os 380px
+   um vídeo de 768px empurraria o CTA para fora da primeira dobra. Os 400px
    descontados são o que o resto do hero ocupa (cabeçalho, selo, título, CTA e
    respiros). Se a conta der negativa, o clamp devolve o piso.
    --------------------------------------------------------------------------- */
@@ -368,6 +368,44 @@ section:has(.poa-video-mini) {
 
 @media (min-width: 768px) {
   .poa-hero-video {
-    max-width: clamp(320px, (100svh - 380px) * 16 / 9, 768px);
+    max-width: clamp(320px, (100svh - 400px) * 16 / 9, 768px);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Barra fixa de CTA no rodapé (celular).
+
+   Tudo que flutua no canto inferior se posiciona a partir desta variável, em
+   vez de números soltos: assim a barra pode aparecer e sumir sem que nada
+   fique por baixo dela. Vale zero quando a barra não está na tela.
+   --------------------------------------------------------------------------- */
+:root {
+  --poa-bottom-bar: 0px;
+}
+
+@media (max-width: 767px) {
+  body.poa-has-bottom-bar {
+    --poa-bottom-bar: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+  /* Sem isto a barra cobriria o fim do rodapé. */
+  body.poa-has-bottom-bar {
+    padding-bottom: var(--poa-bottom-bar);
+  }
+  .poa-bottom-bar {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* O aviso de prova social tem 304px: numa tela de 390px ele alcançava o
+     botão do WhatsApp. Encurta para parar antes dele. */
+  .poa-social-toast {
+    max-width: calc(100vw - 24px - 56px - 24px);
+  }
+}
+
+@media (max-width: 767px) {
+  /* Miniatura do vídeo e aviso de prova social disputam o mesmo canto numa
+     tela estreita. Com o vídeo ancorado, ele tem prioridade. */
+  body.poa-video-docked [data-testid="toast-social-proof"] {
+    display: none;
   }
 }

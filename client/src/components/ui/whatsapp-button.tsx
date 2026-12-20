@@ -5,6 +5,8 @@ export function WhatsAppButton() {
   );
   const href = `https://wa.me/${phone}?text=${message}`;
 
+  // O "bottom" sobe junto com a barra de CTA do rodapé quando ela está na
+  // tela; fora do celular a variável vale zero e nada muda.
   return (
     <a
       href={href}
@@ -12,7 +14,8 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       data-testid="button-whatsapp"
       aria-label="Fale conosco pelo WhatsApp"
-      className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] shadow-lg transition-transform duration-200 hover:scale-110 focus:outline-none focus:ring-4 focus:ring-[#25D366]/40 animate-whatsapp-pulse"
+      style={{ bottom: "calc(var(--poa-bottom-bar) + 1.5rem)" }}
+      className="fixed right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] shadow-lg transition-[bottom,transform] duration-300 hover:scale-110 focus:outline-none focus:ring-4 focus:ring-[#25D366]/40 animate-whatsapp-pulse"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

@@ -161,7 +161,7 @@ export function FaqSection() {
             <Button
               className="bg-[#0065FF] text-white font-semibold px-8 rounded-full border border-[#0065FF] gap-2 text-base"
             >
-              Quero entrar para a Academy
+              Quero analisar meus próprios dados
               <ArrowRight className="w-4 h-4" />
             </Button>
           </PlansLink>
