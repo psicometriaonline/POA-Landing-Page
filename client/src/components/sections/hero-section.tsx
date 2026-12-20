@@ -43,6 +43,13 @@ export function HeroSection() {
           para rodar as suas análises.
         </h1>
 
+        {/* Diz o que o vídeo é e por que vale os próximos minutos. Fica
+            compacto de propósito: cada linha aqui empurra o CTA para baixo. */}
+        <p className="mb-2.5 max-w-2xl text-sm md:text-base text-[hsl(215,15%,45%)] leading-snug">
+          Assista a aula e veja como a Academy vai alavancar a tua carreira
+          acadêmica
+        </p>
+
         <div className="poa-hero-video w-full mb-5">
           <SalesVideo />
         </div>
@@ -78,10 +85,6 @@ export function HeroSection() {
             Quero analisar meus próprios dados
           </Button>
         </PlansLink>
-
-        <p className="mt-4 text-body text-[hsl(215,15%,45%)] max-w-xl leading-relaxed">
-          A maior formação em pesquisa quantitativa da América Latina.
-        </p>
       </div>
     </section>
   );
