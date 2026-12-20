@@ -248,12 +248,12 @@ function MobileAccordion({ billing }: { billing: BillingPeriod }) {
           </div>
         ))}
 
-        <div className="flex flex-col gap-2 p-4 border-t-2 border-[#E2E5EA]">
+        <div className="grid grid-cols-3 gap-2 p-3 border-t-2 border-[#E2E5EA]">
           {planHeaders.map((plan) => (
             <Button
               key={plan.id}
               onClick={() => openCheckout(plan.id, billing)}
-              className="w-full bg-[#0065FF] text-white font-semibold hover:bg-[#0050CC]"
+              className="w-full h-auto py-2.5 px-1 bg-[#0065FF] text-white font-semibold hover:bg-[#0050CC] text-[11px] leading-tight whitespace-normal"
               data-testid={`mobile-plan-cta-${plan.id}`}
             >
               {plan.cta}
@@ -453,7 +453,7 @@ export default function Planos() {
         </div>
       </section>
 
-      <DetailedBreakdown />
+      <DetailedBreakdown billing={billing} />
 
       <TrustCarousel />
 
@@ -706,7 +706,8 @@ function DetailedPlanIcon({ value }: { value: boolean | string }) {
   );
 }
 
-function DetailedBreakdown() {
+function DetailedBreakdown({ billing }: { billing: BillingPeriod }) {
+  const { openCheckout } = useCheckout();
   const [isExpanded, setIsExpanded] = useState(false);
   const planNames = ["Master", "Pro", "Premium"];
 
@@ -831,6 +832,21 @@ function DetailedBreakdown() {
                 ))}
               </div>
             ))}
+
+            <div className="grid grid-cols-[1fr_120px_120px_120px] border-t-2 border-[#E2E5EA]">
+              <div />
+              {planHeaders.map((plan) => (
+                <div key={plan.id} className="px-2 py-5 flex items-center justify-center">
+                  <Button
+                    onClick={() => openCheckout(plan.id, billing)}
+                    className="w-full h-auto py-2.5 px-2 bg-[#0065FF] text-white font-semibold hover:bg-[#0050CC] text-xs leading-tight whitespace-normal"
+                    data-testid={`button-detailed-cta-${plan.id}`}
+                  >
+                    {plan.cta}
+                  </Button>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="md:hidden bg-white rounded-2xl border border-[#E2E5EA] shadow-sm">
@@ -901,18 +917,21 @@ function DetailedBreakdown() {
                 ))}
               </div>
             ))}
+
+            <div className="grid grid-cols-3 gap-2 p-3 border-t-2 border-[#E2E5EA]">
+              {planHeaders.map((plan) => (
+                <Button
+                  key={plan.id}
+                  onClick={() => openCheckout(plan.id, billing)}
+                  className="w-full h-auto py-2.5 px-1 bg-[#0065FF] text-white font-semibold hover:bg-[#0050CC] text-[11px] leading-tight whitespace-normal"
+                  data-testid={`mobile-detailed-cta-${plan.id}`}
+                >
+                  {plan.cta}
+                </Button>
+              ))}
+            </div>
           </div>
 
-              <div className="flex justify-center mt-10">
-                <Button
-                  onClick={scrollToPricing}
-                  data-testid="button-detailed-cta"
-                  className="bg-[#0065FF] text-white font-semibold rounded-full px-10 py-6 text-base hover:bg-[#0050CC] shadow-lg shadow-[#0065FF]/30 gap-2"
-                >
-                  Começar Já
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </div>
               </>
             </motion.div>
           )}
