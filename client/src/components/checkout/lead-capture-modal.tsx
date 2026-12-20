@@ -304,7 +304,7 @@ export function LeadCaptureModal({ selection, onClose }: LeadCaptureModalProps) 
             ))}
           </div>
           <span className="text-xs sm:text-sm font-semibold text-[#0A2E76]">
-            +10 mil alunos saíram do zero
+            +9 mil alunos saíram do zero
           </span>
         </div>
 
