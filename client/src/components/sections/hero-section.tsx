@@ -66,7 +66,7 @@ export function HeroSection() {
             ))}
           </div>
           <span className="text-xs font-semibold uppercase tracking-wide text-[hsl(215,15%,45%)]">
-            +9.000 alunos
+            +9 mil alunos
           </span>
         </div>
 
